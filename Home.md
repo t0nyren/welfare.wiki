@@ -45,13 +45,17 @@ There are scenarios that the dense SIFT descriptor achieves better performance t
 
 After dense SIFT descriptors are extracted, we run Principle Component Analysis to reduce the dimensionality of the descriptors.
 
-### 6. Bag-of-Visual-Words Encoding
+### 6. Bag-of-Visual-Words Projection
 
 Bag-of-Visual-Words (BOVW) is used to reduce the dimensionality of the face representation, e.g., a 100X100 face has 2500 dsift descriptors of 128 dimension, which leads to a 320000 dimensional vector. In Bag-of-Visual-Words, a number of pre-defined centroids(visual words) are calculated in the Voronoi vector space using kmeans, and then each local descriptor is assigned to the visual word of its own Voronoi cell. The dimensionality of the face representation is significantly reduced.
 ![BOVW](https://raw.github.com/t0nyren/welfare/master/data/wiki/bovw.jpg)
 
 
 ### 7. Vector of Locally Aggregated Descriptors(VLAD) Encoding
+
+BOVW only counts the number of local descriptors assigned to each Voronoi region. Other statistics, such as the geometry information and the distance to the local centroid are lost during the projection. The "Vector of Locally Aggregated Descriptors", a.k.a., VLAD captures the mean of local descriptors as well as their co-variance. It concatenates the aggregated vectors of each Voronoi region, and encodes the face into a single compact vector.
+
+![VLAD](https://raw.github.com/t0nyren/welfare/master/data/wiki/vlad.jpg)
 
 ### 8. Classification via linear SVM
 
@@ -60,5 +64,13 @@ Bag-of-Visual-Words (BOVW) is used to reduce the dimensionality of the face repr
 # Results
 
 # Acknowledgement
+
+OpenCV
+
+Flandmark
+
+VLFeat
+
+Flann
 
 # References
