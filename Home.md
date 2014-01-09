@@ -73,6 +73,8 @@ WELFARE also implements face similarity search by utilizing [FLANN](http://www.c
 
 We have evaluated the performance of WELFARE on a web-scale dataset crawled from baidu.com. We collect over 50,000 images of 728 celebrities. We built our classification model by randomly selecting 30 faces from each celebrity class as training set for svm. The following figure shows the average precision (AP%) of each class. Note that WELFARE achieves over 90% mean average precision (mAP) of all celebrity classes. 
 
+![result](https://raw2.github.com/t0nyren/welfare/master/data/wiki/map.jpg)
+
 # Acknowledgement
 
 1. [OpenCV](http://opencv.org/), the famous computer vision library. We use OpenCV for general purpose image processing, e.g., resize, rotation, transform RGB image to gray scale, etc.
